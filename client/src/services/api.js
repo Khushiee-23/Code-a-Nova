@@ -1,7 +1,9 @@
 import axios from "axios";
+console.log("API URL:",
+    import.meta.env.VITE_API_URL);
 
 const api = axios.create({
-    baseURL: "https://code-a-nova-api.vercel.app/api",
+    baseURL: "http://localhost:5000/api",
 });
 
 api.interceptors.request.use((config) => {
