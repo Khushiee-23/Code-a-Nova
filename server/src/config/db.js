@@ -27,7 +27,7 @@ const connectDatabase = async() => {
     try {
         cached.conn = await cached.promise;
     } catch (error) {
-        cached.promise = null; // allow retry on next request
+        cached.promise = null;
         console.error("MongoDB connection failed:", error.message);
         throw error;
     }

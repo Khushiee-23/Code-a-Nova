@@ -41,32 +41,22 @@ export default function Signup() {
 
     setLoading(true);
 
-    try {
+        try {
       const response = await api.post("/auth/signup", {
         name,
         email,
         password: form.password,
       });
 
-const result = response.data?.data;
-const challengeToken = result?.otpChallengeToken;
-
-if (!challengeToken) {
-  throw new Error("OTP challenge token was not received. Please try again.");
-}
-
-sessionStorage.setItem("otpEmail", result.email || email);
-sessionStorage.setItem("otpChallengeToken", challengeToken);
-
-toast.success(response.data.message || "OTP sent to your email.");
-navigate("/verify-otp");
-    }catch (error) {
-  toast.error(
-    error.response?.data?.message ||
-    error.message ||
-    "Signup failed. Please try again."
-  );
-} finally {
+      toast.success(response.data.message || "Signup successful. Please log in.");
+      navigate("/login");
+    } catch (error) {
+      toast.error(
+        error.response?.data?.message ||
+        error.message ||
+        "Signup failed. Please try again."
+      );
+    } finally {
       setLoading(false);
     }
   };

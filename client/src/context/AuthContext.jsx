@@ -48,12 +48,9 @@ export function AuthProvider({ children }) {
   }, []);
 
   // Logout
-  const logout = useCallback(() => {
+   const logout = useCallback(() => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
-
-    sessionStorage.removeItem("otpEmail");
-    sessionStorage.removeItem("otpChallengeToken");
 
     setToken(null);
     setUser(null);
@@ -78,10 +75,10 @@ export function AuthProvider({ children }) {
         response.data?.user ||
         response.data?.data ||
         response.data;
-if (!userData || !userData.id) {
-  logout();
-  return;
-}
+      if (!userData || !(userData.id || userData._id)) {
+        logout();
+        return;
+      }
 
 saveUser(userData);
 setToken(savedToken);
